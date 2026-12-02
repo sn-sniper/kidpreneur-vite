@@ -15,6 +15,7 @@ import {
 import { fetchPortfolioItemBySlug } from '../services/portfolioApi';
 import type { PortfolioItem } from '../services/portfolioApi';
 import { LightboxModal } from '../components/portfolio/LightboxModal';
+import { NotFound } from '../components/layout/NotFound';
 
 export const WorkshopDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -54,23 +55,12 @@ export const WorkshopDetailPage: React.FC = () => {
 
   if (!item) {
     return (
-      <div className="min-h-screen bg-kidpreneur-offwhite pt-36 pb-20">
-        <div className="max-w-2xl mx-auto px-4 text-center">
-          <h2 className="text-3xl font-display font-bold text-kidpreneur-slate mb-4">
-            Activity Not Found
-          </h2>
-          <p className="text-gray-600 mb-8">
-            The event or workshop you are looking for may have been moved or unpublished.
-          </p>
-          <Link
-            to="/portfolio"
-            className="inline-flex items-center gap-2 bg-kidpreneur-teal text-white font-bold px-6 py-3 rounded-2xl shadow-md hover:bg-teal-700 transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Back to Activities & Portfolio
-          </Link>
-        </div>
-      </div>
+      <NotFound
+        title="Activity Not Found"
+        message="The event or workshop you are looking for may have been moved or unpublished."
+        backTo="/portfolio"
+        backLabel="Back to Activities & Portfolio"
+      />
     );
   }
 

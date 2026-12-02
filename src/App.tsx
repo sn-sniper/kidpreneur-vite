@@ -9,6 +9,7 @@ import BlogSection from "./components/sections/BlogSection";
 import Contact from "./components/sections/Contact";
 import { PortfolioPage } from "./pages/PortfolioPage";
 import { WorkshopDetailPage } from "./pages/WorkshopDetailPage";
+import { NotFoundPage } from "./components/layout/NotFound";
 
 function HomePage() {
   return (
@@ -33,6 +34,7 @@ function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/portfolio" element={<PortfolioPage />} />
             <Route path="/portfolio/:slug" element={<WorkshopDetailPage />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </div>
         <Footer />
