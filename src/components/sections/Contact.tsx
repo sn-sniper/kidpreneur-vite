@@ -13,10 +13,12 @@ export default function Contact() {
   });
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [error, setError] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    setError("");
 
     try {
       await apiClient("contact", {
@@ -38,15 +40,9 @@ export default function Contact() {
         message: "",
       });
     } catch (err: unknown) {
-      console.warn("API fallback to mailto:", err);
-      window.location.href = `mailto:hello@the-kidpreneur-journey.com?subject=The%20Kidpreneur%20Journey%20-${encodeURIComponent(
-        formData.pathway
-      )}&body=${encodeURIComponent(
-        `Name: ${formData.name}\nEmail: ${formData.email}\nPhone: ${
-          formData.phone
-        }\n\nMessage:\n${formData.message}`
-      )}`;
-      setSuccess(true);
+      // Keep what they typed so a retry costs nothing.
+      console.error("Contact form submission failed:", err);
+      setError("We couldn't send your message. Please try again, or message us on WhatsApp.");
     } finally {
       setLoading(false);
     }
@@ -176,12 +172,15 @@ export default function Contact() {
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-extrabold uppercase text-[#1c2455] mb-1">
+                    <label htmlFor="contact-name" className="block text-xs font-extrabold uppercase text-[#1c2455] mb-1">
                       Your Name *
                     </label>
                     <input
                       type="text"
                       required
+                      id="contact-name"
+                      autoComplete="name"
+                      maxLength={100}
                       value={formData.name}
                       onChange={(e) =>
                         setFormData({ ...formData, name: e.target.value })
@@ -192,12 +191,15 @@ export default function Contact() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-extrabold uppercase text-[#1c2455] mb-1">
+                    <label htmlFor="contact-email" className="block text-xs font-extrabold uppercase text-[#1c2455] mb-1">
                       Email Address *
                     </label>
                     <input
                       type="email"
                       required
+                      id="contact-email"
+                      autoComplete="email"
+                      maxLength={200}
                       value={formData.email}
                       onChange={(e) =>
                         setFormData({ ...formData, email: e.target.value })
@@ -210,11 +212,14 @@ export default function Contact() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-extrabold uppercase text-[#1c2455] mb-1">
+                    <label htmlFor="contact-phone" className="block text-xs font-extrabold uppercase text-[#1c2455] mb-1">
                       Phone Number (optional)
                     </label>
                     <input
                       type="tel"
+                      id="contact-phone"
+                      autoComplete="tel"
+                      maxLength={30}
                       value={formData.phone}
                       onChange={(e) =>
                         setFormData({ ...formData, phone: e.target.value })
@@ -225,10 +230,11 @@ export default function Contact() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-extrabold uppercase text-[#1c2455] mb-1">
+                    <label htmlFor="contact-interest" className="block text-xs font-extrabold uppercase text-[#1c2455] mb-1">
                       Interested In
                     </label>
                     <select
+                      id="contact-interest"
                       value={formData.pathway}
                       onChange={(e) =>
                         setFormData({ ...formData, pathway: e.target.value })
@@ -244,12 +250,14 @@ export default function Contact() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-extrabold uppercase text-[#1c2455] mb-1">
+                  <label htmlFor="contact-message" className="block text-xs font-extrabold uppercase text-[#1c2455] mb-1">
                     Your Message *
                   </label>
                   <textarea
                     required
                     rows={4}
+                    id="contact-message"
+                    maxLength={4800}
                     value={formData.message}
                     onChange={(e) =>
                       setFormData({ ...formData, message: e.target.value })
@@ -258,6 +266,15 @@ export default function Contact() {
                     className="w-full px-4 py-2.5 rounded-xl border-2 border-[#1c2455] text-sm text-[#1c2455] focus:outline-none focus:ring-2 focus:ring-[#2f7de1]"
                   />
                 </div>
+
+                {error && (
+                  <p role="alert" className="text-sm text-[#b42318] bg-[#fff4f2] border-2 border-[#f4c7c0] rounded-xl px-4 py-3">
+                    {error}{" "}
+                    <a href="https://wa.me/96179332143" target="_blank" rel="noopener noreferrer" className="font-bold underline">
+                      Open WhatsApp
+                    </a>
+                  </p>
+                )}
 
                 {/* Send Message Button - Icon and text strictly side-by-side on one line */}
                 <button
