@@ -32,13 +32,12 @@ export default function Hero() {
 
         {/* CTA Buttons (Strictly inline, never wrapping icons) */}
         <div className="flex flex-wrap items-center gap-3.5 mb-10">
-          {/* Explore Lab (Coming Soon) */}
-          <span className="btn-sun text-base inline-flex items-center justify-center gap-2.5 whitespace-nowrap cursor-default select-none">
-            <span>Explore Lab</span>
-            <span className="bg-[#1c2455] text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
-              Coming Soon
-            </span>
-          </span>
+          <a
+            href="https://lab.the-kidpreneur-journey.com"
+            className="btn-sun text-base inline-flex items-center justify-center whitespace-nowrap"
+          >
+            Explore Lab
+          </a>
 
           {/* Checkout Pathways Button linking to #pathways */}
           <a
